@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Support.UI;
+using QuanLySanBai.Tests.Pages;
 
 namespace QuanLySanBai.Tests.Tests;
 
@@ -9,7 +9,6 @@ namespace QuanLySanBai.Tests.Tests;
 public class SmokeTests
 {
     private IWebDriver _driver = null!;
-    private WebDriverWait _wait = null!;
     private const string BaseUrl = "https://quanlysanbai-nhatphuong.xyz";
 
     [SetUp]
@@ -20,38 +19,25 @@ public class SmokeTests
             "--headless=new",
             "--window-size=1440,1000",
             "--no-sandbox",
-            "--disable-dev-shm-usage");
+            "--disable-dev-shm-usage",
+            "--incognito");
         _driver = new ChromeDriver(options);
-        _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(30));
-        _wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
     }
 
     [TearDown]
     public void TearDown()
     {
-        try
-        {
-            _driver?.Quit();
-        }
-        finally
-        {
-            _driver?.Dispose();
-        }
+        try { _driver?.Quit(); }
+        finally { _driver?.Dispose(); }
     }
 
     [Test]
     public void MoTrangChu_HienThiTieuDeTimSan()
     {
-        _driver.Navigate().GoToUrl(BaseUrl);
+        var courtsPage = new CourtsPage(_driver).MoTrang(BaseUrl);
 
-        var heading = _wait.Until(d =>
-        {
-            var el = d.FindElement(By.Id("searchTitle"));
-            return el.Displayed ? el : null;
-        });
-
-        Assert.That(_driver.Title, Does.Contain("Sân Bãi"));
-        Assert.That(_driver.Url, Does.Contain("/Courts"));
-        Assert.That(heading!.Text, Does.Contain("Chọn sân"));
+        Assert.That(courtsPage.Title, Does.Contain("Sân Bãi"));
+        Assert.That(courtsPage.Url, Does.Contain("/Courts"));
+        Assert.That(courtsPage.LayTieuDeTimSan(), Does.Contain("Chọn sân"));
     }
 }
