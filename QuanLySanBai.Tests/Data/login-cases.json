@@ -1,0 +1,65 @@
+[
+  {
+    "CaseId": "LOGIN_01",
+    "Group": "Thuong_SDT",
+    "Login": "0991111103",
+    "Password": "FDFA6A71E713FB94B527C660a!",
+    "ExpectSuccess": true,
+    "ExpectedErrorContains": null,
+    "Description": "Dang nhap hop le bang so dien thoai khach hang demo"
+  },
+  {
+    "CaseId": "LOGIN_02",
+    "Group": "Thuong_Email",
+    "Login": "customer@qlsb.example.test",
+    "Password": "FDFA6A71E713FB94B527C660a!",
+    "ExpectSuccess": true,
+    "ExpectedErrorContains": null,
+    "Description": "Dang nhap hop le bang email khach hang demo"
+  },
+  {
+    "CaseId": "LOGIN_03",
+    "Group": "Bien_KhoangTrang2Dau",
+    "Login": "  0991111103  ",
+    "Password": "FDFA6A71E713FB94B527C660a!",
+    "ExpectSuccess": true,
+    "ExpectedErrorContains": null,
+    "Description": "Ca bien: tai khoan co khoang trang dau va cuoi duoc server Trim()"
+  },
+  {
+    "CaseId": "LOGIN_04",
+    "Group": "Bien_MatKhau1KyTu",
+    "Login": "0991111103",
+    "Password": "a",
+    "ExpectSuccess": false,
+    "ExpectedErrorContains": "Thông tin đăng nhập không hợp lệ",
+    "Description": "Ca bien: mat khau ngan nhat 1 ky tu khong khop"
+  },
+  {
+    "CaseId": "LOGIN_05",
+    "Group": "Loi_SaiMatKhau",
+    "Login": "0991111103",
+    "Password": "SaiMatKhau123!",
+    "ExpectSuccess": false,
+    "ExpectedErrorContains": "Thông tin đăng nhập không hợp lệ",
+    "Description": "Ca loi: nhap sai mat khau cua tai khoan ton tai"
+  },
+  {
+    "CaseId": "LOGIN_06",
+    "Group": "Loi_TaiKhoanKhongTonTai",
+    "Login": "0900000999",
+    "Password": "FDFA6A71E713FB94B527C660a!",
+    "ExpectSuccess": false,
+    "ExpectedErrorContains": "Thông tin đăng nhập không hợp lệ",
+    "Description": "Ca loi: so dien thoai chua ton tai trong he thong"
+  },
+  {
+    "CaseId": "LOGIN_07",
+    "Group": "Loi_DeTrongThongTin",
+    "Login": "",
+    "Password": "",
+    "ExpectSuccess": false,
+    "ExpectedErrorContains": "required",
+    "Description": "Ca loi: bo trong ca tai khoan va mat khau khi submit"
+  }
+]

@@ -1,57 +1,58 @@
 using NUnit.Framework;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
+using QuanLySanBai.Tests.Core;
+using QuanLySanBai.Tests.Data;
 using QuanLySanBai.Tests.Pages;
 
 namespace QuanLySanBai.Tests.Tests;
 
 [TestFixture]
-public class LoginTests
+public class LoginTests : BaseTest
 {
-    private IWebDriver _driver = null!;
-    private const string BaseUrl = "https://quanlysanbai-nhatphuong.xyz";
-
-    [SetUp]
-    public void SetUp()
+    [Test, TestCaseSource(typeof(TestDataReader), nameof(TestDataReader.LoadLoginCases))]
+    public void DangNhap_DataDriven(LoginCase data)
     {
-        var options = new ChromeOptions();
-        options.AddArguments(
-            "--headless=new",
-            "--window-size=1440,1000",
-            "--no-sandbox",
-            "--disable-dev-shm-usage",
-            "--incognito");
-        _driver = new ChromeDriver(options);
-    }
+        var login = data.ExpectSuccess && !string.IsNullOrWhiteSpace(Config.UserLoginOverride)
+            ? Config.UserLoginOverride!
+            : data.Login;
+        var password = data.ExpectSuccess && !string.IsNullOrWhiteSpace(Config.UserPasswordOverride)
+            ? Config.UserPasswordOverride!
+            : data.Password;
 
-    [TearDown]
-    public void TearDown()
-    {
-        try { _driver?.Quit(); }
-        finally { _driver?.Dispose(); }
-    }
+        LoginPage.MoTrang(Config.BaseUrl);
 
-    [Test]
-    public void DangNhapThanhCong_ChuyenDenTrangChinhVaHienMenuKhachHang()
-    {
-        var courtsPage = new LoginPage(_driver)
-            .MoTrang(BaseUrl)
-            .DangNhapThanhCong("0991111103", "FDFA6A71E713FB94B527C660a!");
-
-        Assert.That(courtsPage.DaDangNhap, Is.True);
-        Assert.That(courtsPage.Url, Does.Contain("/Courts"));
-        Assert.That(courtsPage.CoMenuLichDat(), Is.True);
-        Assert.That(courtsPage.LayVaiTro(), Does.Contain("Khách hàng"));
+        if (data.ExpectSuccess)
+        {
+            var courts = LoginPage.DangNhapThanhCong(login, password);
+            Assert.That(courts.DaDangNhap, Is.True);
+            Assert.That(courts.Url, Does.Contain("/Courts"));
+            Assert.That(courts.CoMenuLichDat(), Is.True);
+            Assert.That(courts.LayVaiTro(), Does.Contain("Khách hàng"));
+        }
+        else
+        {
+            LoginPage.DangNhap(login, password);
+            Assert.That(LoginPage.Url, Does.Contain("/Account/Login"));
+            Assert.That(LoginPage.LayThongBaoLoi(), Does.Contain(data.ExpectedErrorContains).IgnoreCase);
+        }
     }
 
     [Test]
-    public void DangNhapSaiMatKhau_HienThiThongBaoLoi()
+    public void KhachHangTruyCapTrangAdmin_BiTuChoiQuyen()
     {
-        var loginPage = new LoginPage(_driver)
-            .MoTrang(BaseUrl)
-            .DangNhap("0991111103", "SaiMatKhau123!");
+        var login = !string.IsNullOrWhiteSpace(Config.UserLoginOverride)
+            ? Config.UserLoginOverride!
+            : "0991111103";
+        var password = !string.IsNullOrWhiteSpace(Config.UserPasswordOverride)
+            ? Config.UserPasswordOverride!
+            : "FDFA6A71E713FB94B527C660a!";
 
-        Assert.That(loginPage.Url, Does.Contain("/Account/Login"));
-        Assert.That(loginPage.LayThongBaoLoi(), Does.Contain("Thông tin đăng nhập không hợp lệ"));
+        LoginPage.MoTrang(Config.BaseUrl)
+            .DangNhapThanhCong(login, password);
+
+        var deniedPage = new AccessDeniedPage(Driver, Config.TimeoutSeconds)
+            .MoTrangAdminNguoiDung(Config.BaseUrl);
+
+        Assert.That(deniedPage.DangBiTuChoiQuyen(), Is.True);
+        Assert.That(deniedPage.LayThongDiepTuChoi(), Does.Contain("chưa có quyền"));
     }
 }

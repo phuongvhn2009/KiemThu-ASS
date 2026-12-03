@@ -21,9 +21,11 @@ public class LoginPage : BasePage
 
     public LoginPage DangNhap(string login, string password)
     {
+        var oldButton = Tim(submitButton);
         Nhap(loginInput, login);
         Nhap(passwordInput, password);
-        Bam(submitButton);
+        oldButton.Click();
+        ChoTaiLai(oldButton);
         return this;
     }
 

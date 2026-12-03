@@ -40,17 +40,23 @@ public class CourtsPage : BasePage
         Nhap(filterArea, khuVuc ?? "");
 
         if (!string.IsNullOrWhiteSpace(ngayIso))
-            Nhap(filterDate, ngayIso);
+            NhapNgayIso(filterDate, ngayIso);
 
+        var oldHero = TimHienThi(searchTitle);
         Bam(searchSubmitButton);
+        ChoTaiLai(oldHero);
+        TimHienThi(searchTitle);
         Wait.Until(d => d.FindElements(courtCards).Count > 0 || d.FindElements(emptyState).Count > 0);
         return this;
     }
 
     public CourtsPage ChonMonTheoChip(string tenMon)
     {
+        var oldHero = TimHienThi(searchTitle);
         var chipLocator = By.XPath($"//div[contains(@class,'sb-sport-chips')]//a[normalize-space()='{tenMon}']");
         Bam(chipLocator);
+        ChoTaiLai(oldHero);
+        TimHienThi(searchTitle);
         Wait.Until(d => d.FindElements(courtCards).Count > 0 || d.FindElements(emptyState).Count > 0);
         return this;
     }
