@@ -23,6 +23,7 @@ public class SmokeTests
             "--disable-dev-shm-usage");
         _driver = new ChromeDriver(options);
         _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(30));
+        _wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
     }
 
     [TearDown]
