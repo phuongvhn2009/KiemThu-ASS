@@ -23,4 +23,6 @@ public static class TestDataReader
     public static IEnumerable<LoginCase> LoadLoginCases() => LoadList<LoginCase>("Data/login-cases.json");
 
     public static IEnumerable<CourtSearchCase> LoadCourtSearchCases() => LoadList<CourtSearchCase>("Data/court-search-cases.json");
+
+    public static IEnumerable<RegisterValidationCase> LoadRegisterValidationCases() => LoadList<RegisterValidationCase>("Data/register-validation-cases.json");
 }

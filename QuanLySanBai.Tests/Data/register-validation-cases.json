@@ -1,0 +1,86 @@
+[
+  {
+    "CaseId": "REG_01",
+    "Group": "Loi_EmailKhongPhaiGmail",
+    "HoVaTen": "Nguyen Van A",
+    "SoDienThoai": "0912345678",
+    "Email": "nguyenvana@yahoo.com",
+    "Password": "MatKhau@123",
+    "ConfirmPassword": "MatKhau@123",
+    "TargetField": "Email",
+    "ExpectedErrorContains": "Gmail hợp lệ",
+    "Description": "Ca loi nghiep vu: he thong chi chap nhan dia chi @gmail.com"
+  },
+  {
+    "CaseId": "REG_02",
+    "Group": "Loi_EmailSaiDinhDang",
+    "HoVaTen": "Nguyen Van A",
+    "SoDienThoai": "0912345678",
+    "Email": "khongphaiemail",
+    "Password": "MatKhau@123",
+    "ConfirmPassword": "MatKhau@123",
+    "TargetField": "Email",
+    "ExpectedErrorContains": "Gmail hợp lệ",
+    "Description": "Ca loi: email thieu @ va ten mien"
+  },
+  {
+    "CaseId": "REG_03",
+    "Group": "Bien_Sdt9ChuSo",
+    "HoVaTen": "Nguyen Van A",
+    "SoDienThoai": "091234567",
+    "Email": "nguyenvana.test@gmail.com",
+    "Password": "MatKhau@123",
+    "ConfirmPassword": "MatKhau@123",
+    "TargetField": "SoDienThoai",
+    "ExpectedErrorContains": "10 chữ số",
+    "Description": "Ca bien duoi: so dien thoai chi co 9 chu so"
+  },
+  {
+    "CaseId": "REG_04",
+    "Group": "Bien_SdtKhongBatDauBang0",
+    "HoVaTen": "Nguyen Van A",
+    "SoDienThoai": "8412345678",
+    "Email": "nguyenvana.test@gmail.com",
+    "Password": "MatKhau@123",
+    "ConfirmPassword": "MatKhau@123",
+    "TargetField": "SoDienThoai",
+    "ExpectedErrorContains": "bắt đầu bằng 0",
+    "Description": "Ca bien: du 10 chu so nhung khong bat dau bang so 0"
+  },
+  {
+    "CaseId": "REG_05",
+    "Group": "Bien_MatKhau7KyTu",
+    "HoVaTen": "Nguyen Van A",
+    "SoDienThoai": "0912345678",
+    "Email": "nguyenvana.test@gmail.com",
+    "Password": "Abc@123",
+    "ConfirmPassword": "Abc@123",
+    "TargetField": "Password",
+    "ExpectedErrorContains": "8 đến 128 ký tự",
+    "Description": "Ca bien duoi: mat khau 7 ky tu (< toi thieu 8)"
+  },
+  {
+    "CaseId": "REG_06",
+    "Group": "Loi_XacNhanMatKhauLech",
+    "HoVaTen": "Nguyen Van A",
+    "SoDienThoai": "0912345678",
+    "Email": "nguyenvana.test@gmail.com",
+    "Password": "MatKhau@123",
+    "ConfirmPassword": "MatKhau@999",
+    "TargetField": "ConfirmPassword",
+    "ExpectedErrorContains": "không khớp",
+    "Description": "Ca loi: mat khau xac nhan khong trung voi mat khau"
+  },
+  {
+    "CaseId": "REG_07",
+    "Group": "Loi_BoTrongHoTen",
+    "HoVaTen": "",
+    "SoDienThoai": "0912345678",
+    "Email": "nguyenvana.test@gmail.com",
+    "Password": "MatKhau@123",
+    "ConfirmPassword": "MatKhau@123",
+    "TargetField": "HoVaTen",
+    "ExpectedErrorContains": "họ và tên",
+    "Description": "Ca loi: de trong truong bat buoc Ho va ten"
+  }
+]
