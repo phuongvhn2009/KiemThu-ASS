@@ -4,9 +4,11 @@ using QuanLySanBai.Tests.Core;
 namespace QuanLySanBai.Tests.Tests;
 
 [TestFixture]
+[Category("Smoke")]
 public class SmokeTests : BaseTest
 {
     [Test]
+    [Description("Mo trang chu quanlysanbai-nhatphuong.xyz, xac nhan dieu huong den /Courts va hien thi tieu de")]
     public void MoTrangChu_HienThiTieuDeTimSan()
     {
         CourtsPage.MoTrang(Config.BaseUrl);
