@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selenium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_BROWSER: Chrome
+      TEST_HEADLESS: "true"
+      TEST_ARTIFACTS: ${{ github.workspace }}/TestResults/artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore dependencies
+        run: dotnet restore QuanLySanBai.Tests/QuanLySanBai.Tests.csproj
+      - name: Build project
+        run: dotnet build QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-restore
+      - name: Run Selenium NUnit tests
+        run: dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --logger "trx;LogFileName=tests.trx" --results-directory TestResults -l "console;verbosity=normal"
+      - name: Upload test results and failure screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: TestResults/
