@@ -5,4 +5,4 @@
 - Xử lý conflict thủ công sạch sẽ, giữ nguyên logic/nội dung cần thiết của cả 2 nhánh và giữ `main` ở trạng thái build & test XANH.
 
 ## 2. Dòng mục tiêu dùng để mô phỏng conflict
-Ghi chu phien ban: Khoi tao cau hinh goc cho nhanh
+Ghi chu phien ban: Bo sung cau hinh song song LevelOfParallelism=3 (Nhanh B)
