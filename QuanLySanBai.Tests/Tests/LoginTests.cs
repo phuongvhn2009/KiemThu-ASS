@@ -6,9 +6,11 @@ using QuanLySanBai.Tests.Pages;
 namespace QuanLySanBai.Tests.Tests;
 
 [TestFixture]
+[Category("Login")]
 public class LoginTests : BaseTest
 {
     [Test, TestCaseSource(typeof(TestDataReader), nameof(TestDataReader.LoadLoginCases))]
+    [Description("Kiem thu dang nhap Data-Driven voi ca thuong, ca bien va ca loi")]
     public void DangNhap_DataDriven(LoginCase data)
     {
         var login = data.ExpectSuccess && !string.IsNullOrWhiteSpace(Config.UserLoginOverride)
@@ -37,6 +39,8 @@ public class LoginTests : BaseTest
     }
 
     [Test]
+    [Category("Security")]
+    [Description("Kiem tra khach hang khong the truy cap trang quan tri /Admin/Management/Users")]
     public void KhachHangTruyCapTrangAdmin_BiTuChoiQuyen()
     {
         var login = !string.IsNullOrWhiteSpace(Config.UserLoginOverride)

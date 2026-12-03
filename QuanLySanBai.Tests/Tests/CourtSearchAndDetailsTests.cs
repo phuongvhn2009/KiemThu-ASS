@@ -6,9 +6,11 @@ using QuanLySanBai.Tests.Pages;
 namespace QuanLySanBai.Tests.Tests;
 
 [TestFixture]
+[Category("Courts")]
 public class CourtSearchAndDetailsTests : BaseTest
 {
     [Test, TestCaseSource(typeof(TestDataReader), nameof(TestDataReader.LoadCourtSearchCases))]
+    [Description("Kiem thu tim kiem/loc san Data-Driven theo mon, khu vuc, ngay va ca loi")]
     public void TimSan_DataDriven(CourtSearchCase data)
     {
         var ngayIso = data.DaysOffset.HasValue
@@ -31,6 +33,8 @@ public class CourtSearchAndDetailsTests : BaseTest
     }
 
     [Test]
+    [Category("Details")]
+    [Description("Mo trang chi tiet san va kiem tra modal phong to anh (Lightbox)")]
     public void MoChiTietSanVaPhongToAnh_HienThiModalLightbox()
     {
         var detailsPage = CourtsPage.MoTrang(Config.BaseUrl)
@@ -43,6 +47,8 @@ public class CourtSearchAndDetailsTests : BaseTest
     }
 
     [Test]
+    [Category("Security")]
+    [Description("Nguoi dung chua dang nhap truy cap /Bookings bi chuyen huong ve /Account/Login")]
     public void ChuaDangNhapTruyCapLichDat_ChuyenHuongVeDangNhap()
     {
         new BookingsPage(Driver, Config.TimeoutSeconds).MoTrang(Config.BaseUrl);
