@@ -1,55 +1,43 @@
 using NUnit.Framework;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
+using QuanLySanBai.Tests.Core;
+using QuanLySanBai.Tests.Data;
 using QuanLySanBai.Tests.Pages;
 
 namespace QuanLySanBai.Tests.Tests;
 
 [TestFixture]
-public class CourtSearchAndDetailsTests
+public class CourtSearchAndDetailsTests : BaseTest
 {
-    private IWebDriver _driver = null!;
-    private const string BaseUrl = "https://quanlysanbai-nhatphuong.xyz";
-
-    [SetUp]
-    public void SetUp()
+    [Test, TestCaseSource(typeof(TestDataReader), nameof(TestDataReader.LoadCourtSearchCases))]
+    public void TimSan_DataDriven(CourtSearchCase data)
     {
-        var options = new ChromeOptions();
-        options.AddArguments(
-            "--headless=new",
-            "--window-size=1440,1000",
-            "--no-sandbox",
-            "--disable-dev-shm-usage",
-            "--incognito");
-        _driver = new ChromeDriver(options);
-    }
+        var ngayIso = data.DaysOffset.HasValue
+            ? DateOnly.FromDateTime(DateTime.Today.AddDays(data.DaysOffset.Value)).ToString("yyyy-MM-dd")
+            : null;
 
-    [TearDown]
-    public void TearDown()
-    {
-        try { _driver?.Quit(); }
-        finally { _driver?.Dispose(); }
-    }
+        CourtsPage.MoTrang(Config.BaseUrl)
+            .TimSan(data.SportName, data.Area, ngayIso);
 
-    [Test]
-    public void LocSanTheoKhuVucKhongTonTai_HienThiTrangThaiRong()
-    {
-        var courtsPage = new CourtsPage(_driver)
-            .MoTrang(BaseUrl)
-            .TimSan(null, "KhongTonTaiXYZ999");
-
-        Assert.That(courtsPage.CoTrangThaiRong(), Is.True);
-        Assert.That(courtsPage.LayThongBaoRong(), Does.Contain("Không có sân phù hợp"));
+        if (data.ExpectResults)
+        {
+            Assert.That(CourtsPage.DemSoSan(), Is.GreaterThan(0));
+            Assert.That(CourtsPage.CoTrangThaiRong(), Is.False);
+        }
+        else
+        {
+            Assert.That(CourtsPage.CoTrangThaiRong(), Is.True);
+            Assert.That(CourtsPage.LayThongBaoRong(), Does.Contain("Không có sân phù hợp"));
+        }
     }
 
     [Test]
     public void MoChiTietSanVaPhongToAnh_HienThiModalLightbox()
     {
-        var detailsPage = new CourtsPage(_driver)
-            .MoTrang(BaseUrl)
+        var detailsPage = CourtsPage.MoTrang(Config.BaseUrl)
             .MoChiTietSanDauTien();
 
         Assert.That(detailsPage.LayNoiDungStepper(), Does.Contain("Chọn khung giờ"));
+        Assert.That(detailsPage.DemSoKhungGio(), Is.GreaterThan(0));
         Assert.That(detailsPage.MoLightboxAnh(), Is.True);
         Assert.That(detailsPage.DongLightboxAnh(), Is.True);
     }
@@ -57,9 +45,8 @@ public class CourtSearchAndDetailsTests
     [Test]
     public void ChuaDangNhapTruyCapLichDat_ChuyenHuongVeDangNhap()
     {
-        new BookingsPage(_driver).MoTrang(BaseUrl);
-        var loginPage = new LoginPage(_driver);
+        new BookingsPage(Driver, Config.TimeoutSeconds).MoTrang(Config.BaseUrl);
 
-        Assert.That(loginPage.DangOTrangDangNhap(), Is.True);
+        Assert.That(LoginPage.DangOTrangDangNhap(), Is.True);
     }
 }

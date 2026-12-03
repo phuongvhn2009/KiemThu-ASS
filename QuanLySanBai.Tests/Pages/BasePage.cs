@@ -52,6 +52,12 @@ public abstract class BasePage
             input.SendKeys(giaTri);
     }
 
+    protected void NhapNgayIso(By locator, string ngayIso)
+    {
+        var input = Tim(locator);
+        ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].value = arguments[1];", input, ngayIso);
+    }
+
     protected void Bam(By locator)
     {
         Tim(locator).Click();
@@ -66,6 +72,21 @@ public abstract class BasePage
     protected void ChoUrlChua(string phanUrl)
     {
         Wait.Until(d => d.Url.Contains(phanUrl, StringComparison.OrdinalIgnoreCase));
+    }
+
+    protected void ChoTaiLai(IWebElement phanTuCu)
+    {
+        Wait.Until(_ =>
+        {
+            try
+            {
+                return !phanTuCu.Displayed;
+            }
+            catch (StaleElementReferenceException)
+            {
+                return true;
+            }
+        });
     }
 
     protected void ChoModalMo(By modalLocator)

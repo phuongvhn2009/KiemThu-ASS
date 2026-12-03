@@ -1,0 +1,56 @@
+[
+  {
+    "CaseId": "SEARCH_01",
+    "Group": "Thuong_TatCaSan",
+    "SportName": null,
+    "Area": null,
+    "DaysOffset": null,
+    "ExpectResults": true,
+    "Description": "Ca thuong: tim tat ca san khong loc dieu kien"
+  },
+  {
+    "CaseId": "SEARCH_02",
+    "Group": "Thuong_TheoMonCauLong",
+    "SportName": "Cầu lông",
+    "Area": null,
+    "DaysOffset": null,
+    "ExpectResults": true,
+    "Description": "Ca thuong: loc theo mon Cau long"
+  },
+  {
+    "CaseId": "SEARCH_03",
+    "Group": "Thuong_TheoKhuVucHCM",
+    "SportName": null,
+    "Area": "Hồ Chí Minh",
+    "DaysOffset": null,
+    "ExpectResults": true,
+    "Description": "Ca thuong: loc theo khu vuc Ho Chi Minh"
+  },
+  {
+    "CaseId": "SEARCH_04",
+    "Group": "Bien_KhoangTrangKhongTrim",
+    "SportName": "Bóng đá",
+    "Area": "  Thủ Đức  ",
+    "DaysOffset": null,
+    "ExpectResults": false,
+    "Description": "Ca bien: tu khoa chua 2 khoang trang dau cuoi khong duoc server Trim nen khong khop dia chi"
+  },
+  {
+    "CaseId": "SEARCH_05",
+    "Group": "Bien_NgayTuongLai",
+    "SportName": "Cầu lông",
+    "Area": "Hồ Chí Minh",
+    "DaysOffset": 2,
+    "ExpectResults": true,
+    "Description": "Ca bien: loc san con cho cho ngay tuong lai (+2 ngay)"
+  },
+  {
+    "CaseId": "SEARCH_06",
+    "Group": "Loi_KhuVucKhongTonTai",
+    "SportName": null,
+    "Area": "KhongTonTaiXYZ999",
+    "DaysOffset": null,
+    "ExpectResults": false,
+    "Description": "Ca loi: khu vuc khong ton tai tra ve trang thai rong"
+  }
+]
