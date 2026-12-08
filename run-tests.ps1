@@ -1,10 +1,21 @@
 param(
     [string]$Filter = "",
+    [switch]$OnlyFail,
+    [switch]$OnlyPass,
     [switch]$NoOpen
 )
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+
+if ([string]::IsNullOrWhiteSpace($Filter)) {
+    if ($OnlyFail) {
+        $Filter = "Category=DemoFail"
+    }
+    elseif ($OnlyPass) {
+        $Filter = "Category!=DemoFail"
+    }
+}
 
 $project = "QuanLySanBai.Tests/QuanLySanBai.Tests.csproj"
 $artifactsDir = Join-Path $PSScriptRoot "TestResults\artifacts"

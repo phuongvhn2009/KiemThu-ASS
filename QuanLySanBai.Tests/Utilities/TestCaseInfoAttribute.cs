@@ -56,9 +56,9 @@ public static class TestCaseCatalog
 
         if (testName.StartsWith("TimSan_DataDriven", StringComparison.Ordinal))
         {
-            var caseId = ExtractCaseId(testName, "COURT");
-            var expectEmpty = testName.Contains("KhongCoKetQua", StringComparison.OrdinalIgnoreCase)
-                || testName.Contains("Loi", StringComparison.OrdinalIgnoreCase);
+            var caseId = ExtractCaseId(testName, "SEARCH");
+            var expectEmpty = testName.Contains("Bien_KhoangTrang", StringComparison.OrdinalIgnoreCase)
+                || testName.Contains("Loi_", StringComparison.OrdinalIgnoreCase);
             return new TestCaseMetadata(
                 Code: $"TC_{caseId}",
                 Module: "Tìm kiếm sân",

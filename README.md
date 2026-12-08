@@ -51,7 +51,8 @@ KiemThu-ASS/
 │   │   ├── BookingWorkflowTests.cs       # [Category("Booking")] — E2E Đặt sân/Thanh toán/Hủy/Chống trùng
 │   │   ├── MatchmakingTests.cs           # [Category("Matchmaking")] — Ghép trận thuận/nghịch
 │   │   ├── RoleUseCaseTests.cs           # [Category("Roles")], [Category("CoSo")], [Category("Admin")]
-│   │   └── AiAssistantTests.cs           # [Category("AI")] — Trợ lý AI xử lý yêu cầu thuận/nghịch
+│   │   ├── AiAssistantTests.cs           # [Category("AI")] — Trợ lý AI xử lý yêu cầu thuận/nghịch
+│   │   └── DefectDetectionTests.cs       # [Category("DemoFail")], [Category("BugReport")] — 2 ca phát hiện bug (Failed)
 │   ├── Utilities/
 │   │   ├── Log.cs                        # Logging theo timestamp + ThreadId + xuất NhatKy_*.log
 │   │   ├── ScreenshotHelper.cs           # Chụp ảnh lỗi, ảnh PASS, ảnh quét slot (.png)
@@ -85,8 +86,12 @@ cd KiemThu-ASS
 dotnet restore QuanLySanBai.Tests/QuanLySanBai.Tests.csproj
 dotnet build QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-restore
 
-# Chạy toàn bộ 36 test cases qua script (xuất đủ HTML, PDF, XLSX, LOG, PNG và tự mở báo cáo)
+# Chạy toàn bộ 39 test cases qua script (37 Passed + 2 ca phát hiện Bug Failed, xuất đủ HTML, PDF, XLSX, LOG, PNG)
 .\run-tests.ps1
+
+# Hoặc chạy chỉ các ca PASS (37/37 Xanh) / chỉ các ca phát hiện Bug (2 ca Đỏ)
+.\run-tests.ps1 -OnlyPass
+.\run-tests.ps1 -OnlyFail
 
 # Hoặc chạy lọc theo Category / mã ca
 .\run-tests.ps1 -Filter "Category=Booking"

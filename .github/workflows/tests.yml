@@ -27,7 +27,7 @@ jobs:
       - name: Build project
         run: dotnet build QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-restore
       - name: Run Selenium NUnit tests
-        run: dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --logger "trx;LogFileName=tests.trx" --results-directory TestResults -l "console;verbosity=normal"
+        run: dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --filter "Category!=DemoFail" --logger "trx;LogFileName=tests.trx" --results-directory TestResults -l "console;verbosity=normal"
       - name: Upload test results and failure screenshots
         uses: actions/upload-artifact@v4
         if: always()
