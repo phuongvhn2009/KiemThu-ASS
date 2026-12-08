@@ -1,6 +1,7 @@
 param(
     [string]$Prompt = "",
     [switch]$ShowBrowser,
+    [switch]$Headless,
     [string]$GeminiApiKey = ""
 )
 
@@ -11,9 +12,7 @@ $project = "QuanLySanBai.Tests/QuanLySanBai.Tests.csproj"
 $artifactsDir = Join-Path $PSScriptRoot "TestResults\artifacts"
 $env:TEST_ARTIFACTS = $artifactsDir
 
-if ($ShowBrowser) {
-    $env:TEST_HEADLESS = "false"
-}
+$env:TEST_HEADLESS = if ($Headless -and -not $ShowBrowser) { "true" } else { "false" }
 if (-not [string]::IsNullOrWhiteSpace($GeminiApiKey)) {
     $env:GEMINI_API_KEY = $GeminiApiKey
 }

@@ -2,11 +2,14 @@ param(
     [string]$Filter = "",
     [switch]$OnlyFail,
     [switch]$OnlyPass,
+    [switch]$Headless,
     [switch]$NoOpen
 )
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+
+$env:TEST_HEADLESS = if ($Headless) { "true" } else { "false" }
 
 if ([string]::IsNullOrWhiteSpace($Filter)) {
     if ($OnlyFail) {
