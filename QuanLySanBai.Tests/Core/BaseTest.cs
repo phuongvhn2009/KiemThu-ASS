@@ -56,13 +56,12 @@ public abstract class BaseTest
             };
             var compactError = CompactSingleLine(result.Message);
             var screenshotPath = "";
+            var artifactsRoot = ScreenshotHelper.GetArtifactsRoot();
 
             if (outcome == TestStatus.Failed)
             {
                 try
                 {
-                    var artifactsRoot = Environment.GetEnvironmentVariable("TEST_ARTIFACTS")
-                        ?? TestContext.CurrentContext.WorkDirectory;
                     var dir = Path.Combine(artifactsRoot, "failed-screenshots");
                     screenshotPath = ScreenshotHelper.Capture(Driver, dir) ?? "";
                 }
@@ -72,6 +71,23 @@ public abstract class BaseTest
                 }
 
                 Log.Error($"FAIL {test.Name} ({durationMs}ms) | URL={currentUrl} | Error={compactError} | Screenshot={screenshotPath}");
+            }
+            else if (outcome == TestStatus.Passed)
+            {
+                if (Config?.CaptureScreenshotOnPass ?? true)
+                {
+                    try
+                    {
+                        var dir = Path.Combine(artifactsRoot, "passed-screenshots");
+                        screenshotPath = ScreenshotHelper.Capture(Driver, dir) ?? "";
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"Khong chup duoc anh PASS cho {test.Name}: {ex.Message}");
+                    }
+                }
+
+                Log.Info($"PASS {test.Name} ({durationMs}ms) | URL={currentUrl} | Screenshot={screenshotPath}");
             }
             else
             {
@@ -85,11 +101,20 @@ public abstract class BaseTest
                     .Concat(test.Properties["Category"].OfType<string>())
                     .Distinct(StringComparer.OrdinalIgnoreCase));
             var scenario = test.Properties["Description"].OfType<string>().FirstOrDefault() ?? "";
+            var methodInfo = string.IsNullOrWhiteSpace(test.MethodName)
+                ? null
+                : GetType().GetMethod(test.MethodName);
+            var meta = TestCaseCatalog.Resolve(methodInfo, test.Name, GetType().Name, categories, scenario);
 
             TestReportCollector.Record(new TestRunRecord(
+                TestCode: meta.Code,
+                Module: meta.Module,
                 TestName: test.Name,
                 FixtureName: GetType().Name,
                 Categories: categories,
+                Precondition: meta.Precondition,
+                Steps: meta.Steps,
+                ExpectedResult: meta.ExpectedResult,
                 Scenario: scenario,
                 Url: currentUrl,
                 Status: status,

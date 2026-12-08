@@ -1,4 +1,5 @@
 using System.Text.Json;
+using QuanLySanBai.Tests.Config;
 
 namespace QuanLySanBai.Tests.Data;
 
@@ -20,9 +21,32 @@ public static class TestDataReader
             ?? throw new InvalidDataException($"File JSON rong hoac sai dinh dang: {relativePath}");
     }
 
-    public static IEnumerable<LoginCase> LoadLoginCases() => LoadList<LoginCase>("Data/login-cases.json");
+    private static bool UseSqlServer(out string connectionString)
+    {
+        var config = ConfigReader.Load();
+        if (string.Equals(config.DataSource, "SqlServer", StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrWhiteSpace(config.SqlServerConnectionString))
+        {
+            connectionString = config.SqlServerConnectionString;
+            return true;
+        }
 
-    public static IEnumerable<CourtSearchCase> LoadCourtSearchCases() => LoadList<CourtSearchCase>("Data/court-search-cases.json");
+        connectionString = "";
+        return false;
+    }
 
-    public static IEnumerable<RegisterValidationCase> LoadRegisterValidationCases() => LoadList<RegisterValidationCase>("Data/register-validation-cases.json");
+    public static IEnumerable<LoginCase> LoadLoginCases() =>
+        UseSqlServer(out var conn)
+            ? SqlServerDataReader.LoadLoginCases(conn)
+            : LoadList<LoginCase>("Data/login-cases.json");
+
+    public static IEnumerable<CourtSearchCase> LoadCourtSearchCases() =>
+        UseSqlServer(out var conn)
+            ? SqlServerDataReader.LoadCourtSearchCases(conn)
+            : LoadList<CourtSearchCase>("Data/court-search-cases.json");
+
+    public static IEnumerable<RegisterValidationCase> LoadRegisterValidationCases() =>
+        UseSqlServer(out var conn)
+            ? SqlServerDataReader.LoadRegisterValidationCases(conn)
+            : LoadList<RegisterValidationCase>("Data/register-validation-cases.json");
 }

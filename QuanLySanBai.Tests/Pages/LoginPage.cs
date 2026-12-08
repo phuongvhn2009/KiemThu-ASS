@@ -36,6 +36,12 @@ public class LoginPage : BasePage
         return new CourtsPage(Driver, TimeoutSeconds);
     }
 
+    public void DangNhapTheoVaiTro(string login, string password, string expectedUrlPart)
+    {
+        DangNhap(login, password);
+        ChoUrlChua(expectedUrlPart);
+    }
+
     public string LayThongBaoLoi()
     {
         var alert = Wait.Until(d =>

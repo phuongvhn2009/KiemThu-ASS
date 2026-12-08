@@ -18,39 +18,51 @@ Framework kiểm thử tự động End-to-End chuẩn **Page Object Model + Dat
 KiemThu-ASS/
 ├── .github/workflows/tests.yml           # Workflow CI tự chạy khi push & PR vào main
 ├── QuanLySanBai.Tests/
+│   ├── AI/
+│   │   ├── AiAssistantModels.cs          # Model lệnh & kết quả thực thi AI
+│   │   ├── AiIntentParser.cs             # Phân tích yêu cầu tiếng Việt (Gemini API + NLP nội bộ)
+│   │   └── AiTestAssistant.cs            # AI thực thi quét slot, đặt giữ chỗ, kiểm tra Admin/CoSo
 │   ├── Config/
-│   │   ├── appsettings.json              # BaseUrl, Browser, TimeoutSeconds, Headless, WindowWidth/Height
+│   │   ├── appsettings.json              # BaseUrl, Browser, Timeout, DataSource, Role accounts
 │   │   ├── TestConfig.cs
 │   │   └── ConfigReader.cs               # Đọc cấu hình + hỗ trợ override qua biến môi trường
 │   ├── Core/
 │   │   ├── DriverFactory.cs              # Khởi tạo Chrome / Firefox / Edge (headless & incognito)
-│   │   ├── BaseTest.cs                   # SetUp/TearDown chuẩn, Stopwatch, log, auto screenshot khi Fail
-│   │   └── TestSuiteHooks.cs             # [SetUpFixture] xuất báo cáo HTML sau mỗi lần chạy
+│   │   ├── BaseTest.cs                   # SetUp/TearDown, auto screenshot cả PASS và FAIL
+│   │   └── TestSuiteHooks.cs             # [SetUpFixture] xuất HTML, PDF, XLSX, LOG sau mỗi lượt chạy
 │   ├── Data/
 │   │   ├── LoginCase.cs / login-cases.json                   # 7 ca (thường, biên, lỗi)
 │   │   ├── CourtSearchCase.cs / court-search-cases.json      # 6 ca (thường, biên, lỗi)
 │   │   ├── RegisterValidationCase.cs / register-validation-cases.json # 7 ca thẩm định AI
+│   │   ├── SqlServerDataReader.cs / setup-testdata.sql       # Hỗ trợ đọc test data từ SQL Server
 │   │   └── TestDataReader.cs
 │   ├── Pages/
 │   │   ├── BasePage.cs                   # WebDriverWait wrappers (0 Thread.Sleep)
-│   │   ├── LoginPage.cs
-│   │   ├── RegisterPage.cs
-│   │   ├── CourtsPage.cs
-│   │   ├── CourtDetailsPage.cs
-│   │   ├── BookingsPage.cs
-│   │   └── AccessDeniedPage.cs
+│   │   ├── LoginPage.cs / RegisterPage.cs / AccessDeniedPage.cs
+│   │   ├── CourtsPage.cs / CourtDetailsPage.cs
+│   │   ├── BookingsPage.cs / BookingDetailsPage.cs / PaymentPage.cs
+│   │   ├── MatchmakingPage.cs / CoSoDashboardPage.cs / AdminDashboardPage.cs
 │   ├── Tests/
 │   │   ├── AssemblyInfo.cs               # ParallelScope.Fixtures, LevelOfParallelism(3)
 │   │   ├── SmokeTests.cs                 # [Category("Smoke")]
 │   │   ├── LoginTests.cs                 # [Category("Login")], [Category("Security")]
 │   │   ├── CourtSearchAndDetailsTests.cs # [Category("Courts")], [Category("Details")]
-│   │   └── RegisterValidationTests.cs    # [Category("Register")] — bộ test Y7 sau thẩm định AI
+│   │   ├── RegisterValidationTests.cs    # [Category("Register")] — bộ test Y7 sau thẩm định AI
+│   │   ├── BookingWorkflowTests.cs       # [Category("Booking")] — E2E Đặt sân/Thanh toán/Hủy/Chống trùng
+│   │   ├── MatchmakingTests.cs           # [Category("Matchmaking")] — Ghép trận thuận/nghịch
+│   │   ├── RoleUseCaseTests.cs           # [Category("Roles")], [Category("CoSo")], [Category("Admin")]
+│   │   └── AiAssistantTests.cs           # [Category("AI")] — Trợ lý AI xử lý yêu cầu thuận/nghịch
 │   ├── Utilities/
-│   │   ├── Log.cs                        # Logging theo timestamp + ThreadId
-│   │   ├── ScreenshotHelper.cs           # Chụp ảnh lỗi & đính kèm vào NUnit TestContext
+│   │   ├── Log.cs                        # Logging theo timestamp + ThreadId + xuất NhatKy_*.log
+│   │   ├── ScreenshotHelper.cs           # Chụp ảnh lỗi, ảnh PASS, ảnh quét slot (.png)
+│   │   ├── TestCaseInfoAttribute.cs      # Metadata Mã TC, Phần, Điều kiện trước, Các bước, Mong đợi
 │   │   ├── TestReportCollector.cs        # Thu thập kết quả thread-safe (ConcurrentBag)
-│   │   └── HtmlReportWriter.cs           # Xuất ketqua-baocao.html có lọc PASS/FAIL
+│   │   ├── HtmlReportWriter.cs           # Xuất TestReport.html
+│   │   ├── PdfReportWriter.cs            # Xuất TestReport.pdf (QuestPDF)
+│   │   └── ExcelReportWriter.cs          # Xuất TestReport.xlsx (ClosedXML, 11 cột)
 │   └── QuanLySanBai.Tests.csproj
+├── run-tests.ps1                         # Script 1 lệnh chạy test + xuất đủ báo cáo
+├── ai-assistant.ps1                      # CLI tương tác Trợ lý AI tiếng Việt
 ├── docs/                                 # Tài liệu minh chứng Y3–Y10 & báo cáo tổng hợp
 ├── screenshots/                          # Ảnh chụp minh chứng thực tế
 └── README.md
@@ -73,17 +85,19 @@ cd KiemThu-ASS
 dotnet restore QuanLySanBai.Tests/QuanLySanBai.Tests.csproj
 dotnet build QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-restore
 
-# Chạy toàn bộ 24 test cases (song song 3 luồng theo Fixture)
-dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build
+# Chạy toàn bộ 36 test cases qua script (xuất đủ HTML, PDF, XLSX, LOG, PNG và tự mở báo cáo)
+.\run-tests.ps1
 
-# Chạy kèm báo cáo .trx + log chi tiết
+# Hoặc chạy lọc theo Category / mã ca
+.\run-tests.ps1 -Filter "Category=Booking"
+.\run-tests.ps1 -Filter "Category=Roles"
+.\run-tests.ps1 -Filter "Category=AI"
+
+# Khởi chạy Trợ lý AI tương tác (hoặc truyền prompt trực tiếp)
+.\ai-assistant.ps1 -Prompt "Quét tìm sân Cầu lông trống sau 22 ngày ở Hồ Chí Minh" -ShowBrowser
+
+# Chạy trực tiếp bằng dotnet test
 dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --logger "trx;LogFileName=ketqua.trx" --results-directory TestResults -l "console;verbosity=normal"
-
-# Chạy lọc theo Category
-dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --filter "Category=Smoke"
-dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --filter "Category=Login"
-dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --filter "Category=Courts"
-dotnet test QuanLySanBai.Tests/QuanLySanBai.Tests.csproj --no-build --filter "Category=Register"
 ```
 
 ### 3. Ghi đè cấu hình qua biến môi trường (tùy chọn)
@@ -93,6 +107,9 @@ $env:TEST_BROWSER = "Chrome"      # Chrome | Firefox | Edge
 $env:TEST_HEADLESS = "true"       # true | false
 $env:TEST_BASE_URL = "https://quanlysanbai-nhatphuong.xyz"
 $env:TEST_ARTIFACTS = "$PWD\TestResults\artifacts"
+$env:TEST_DATA_SOURCE = "Json"    # Json | SqlServer
+$env:TEST_SQL_CONNECTION_STRING = "Server=.;Database=...;Trusted_Connection=True;TrustServerCertificate=True;"
+$env:GEMINI_API_KEY = ""          # Tùy chọn: bật phân tích NLP qua Gemini API
 ```
 
 ## Tổng hợp 10 yêu cầu Assignment (Y1 → Y10)

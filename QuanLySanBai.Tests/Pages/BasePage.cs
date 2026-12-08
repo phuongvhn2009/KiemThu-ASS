@@ -60,7 +60,17 @@ public abstract class BasePage
 
     protected void Bam(By locator)
     {
-        Tim(locator).Click();
+        var el = Tim(locator);
+        var js = (IJavaScriptExecutor)Driver;
+        js.ExecuteScript("arguments[0].scrollIntoView({block:'center', behavior:'instant'});", el);
+        try
+        {
+            el.Click();
+        }
+        catch (ElementClickInterceptedException)
+        {
+            js.ExecuteScript("arguments[0].click();", el);
+        }
     }
 
     protected void ChonSelectTheoText(By locator, string tenLuaChon)
