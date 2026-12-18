@@ -74,9 +74,15 @@ public class CourtDetailsPage : BasePage
         }
 
         if (!string.IsNullOrWhiteSpace(chupAnhVoiNhan))
-            ScreenshotHelper.CaptureSlotScan(Driver, chupAnhVoiNhan);
+            ChupLuoiSlot(chupAnhVoiNhan);
 
         return list;
+    }
+
+    private void ChupLuoiSlot(string nhan)
+    {
+        CuonToi(slotCards);
+        ScreenshotHelper.CaptureSlotScan(Driver, nhan);
     }
 
     public (DateOnly FoundDate, ScannedSlotInfo Slot)? TimNgayCoSlotTrong(
@@ -93,7 +99,7 @@ public class CourtDetailsPage : BasePage
             var open = slots.FirstOrDefault(s => s.CanBook);
             if (open is not null)
             {
-                ScreenshotHelper.CaptureSlotScan(Driver, $"San{courtId}_{date:yyyyMMdd}");
+                ChupLuoiSlot($"San{courtId}_{date:yyyyMMdd}");
                 return (date, open);
             }
         }

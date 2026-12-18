@@ -63,17 +63,35 @@ public abstract class BasePage
         BamPhanTu(Tim(locator));
     }
 
+    /// <summary>
+    /// Cuộn phần tử vào giữa khung nhìn để tránh bị thanh navbar che hoặc lệch khỏi vùng chụp ảnh.
+    /// </summary>
+    protected void CuonToiPhanTu(IWebElement el)
+    {
+        ((IJavaScriptExecutor)Driver).ExecuteScript(
+            "arguments[0].scrollIntoView({block:'center', behavior:'instant'});", el);
+    }
+
+    /// <summary>
+    /// Cuộn tới phần tử đầu tiên khớp locator (nếu tồn tại) trước khi đọc hoặc chụp ảnh.
+    /// </summary>
+    protected void CuonToi(By locator)
+    {
+        var el = Driver.FindElements(locator).FirstOrDefault();
+        if (el is not null)
+            CuonToiPhanTu(el);
+    }
+
     protected void BamPhanTu(IWebElement el)
     {
-        var js = (IJavaScriptExecutor)Driver;
-        js.ExecuteScript("arguments[0].scrollIntoView({block:'center', behavior:'instant'});", el);
+        CuonToiPhanTu(el);
         try
         {
             el.Click();
         }
         catch (ElementClickInterceptedException)
         {
-            js.ExecuteScript("arguments[0].click();", el);
+            ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].click();", el);
         }
     }
 

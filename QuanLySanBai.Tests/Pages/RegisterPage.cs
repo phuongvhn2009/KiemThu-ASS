@@ -39,12 +39,17 @@ public class RegisterPage : BasePage
 
     public string LayLoiTruong(string tenTruong)
     {
+        var fieldLocator = By.Id(tenTruong);
         var msgLocator = By.CssSelector($"[data-valmsg-for='{tenTruong}']");
+        // Cuộn ngay về đúng ô nhập liệu trước khi đợi lỗi để ảnh chụp khi Fail luôn thấy rõ ô đang kiểm tra
+        CuonToi(Driver.FindElements(fieldLocator).Count > 0 ? fieldLocator : msgLocator);
+
         var span = Wait.Until(d =>
         {
             var el = d.FindElement(msgLocator);
             return el.Displayed && !string.IsNullOrWhiteSpace(el.Text) ? el : null;
         });
+        CuonToiPhanTu(span!);
         return span!.Text.Trim();
     }
 
