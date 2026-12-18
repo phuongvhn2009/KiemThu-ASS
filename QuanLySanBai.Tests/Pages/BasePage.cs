@@ -54,7 +54,7 @@ public abstract class BasePage
 
     protected void NhapNgayIso(By locator, string ngayIso)
     {
-        var input = Tim(locator);
+        var input = Wait.Until(d => d.FindElement(locator));
         ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].value = arguments[1];", input, ngayIso);
     }
 

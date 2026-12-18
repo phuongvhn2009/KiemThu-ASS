@@ -36,7 +36,7 @@ public class PaymentPage : BasePage
             ChoUrlChua("/ThanhToan/Qr/");
             TimHienThi(qrCard);
             ScreenshotHelper.CaptureSlotScan(Driver, "ThanhToan_VietQR");
-            Bam(By.CssSelector("a[href*='/Bookings/Details/']"));
+            Bam(By.CssSelector("main a[href*='/Bookings/Details/']"));
             return new BookingDetailsPage(Driver, TimeoutSeconds).ChoTaiXong();
         }
 

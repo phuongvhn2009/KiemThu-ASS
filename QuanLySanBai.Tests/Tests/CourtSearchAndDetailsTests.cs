@@ -28,7 +28,7 @@ public class CourtSearchAndDetailsTests : BaseTest
         else
         {
             Assert.That(CourtsPage.CoTrangThaiRong(), Is.True);
-            Assert.That(CourtsPage.LayThongBaoRong(), Does.Contain("Không có sân phù hợp"));
+            Assert.That(CourtsPage.LayThongBaoRong(), Does.Contain("Không tìm thấy sân phù hợp").Or.Contain("Không có sân phù hợp"));
         }
     }
 

@@ -45,10 +45,10 @@ public class LoginTests : BaseTest
     {
         var login = !string.IsNullOrWhiteSpace(Config.UserLoginOverride)
             ? Config.UserLoginOverride!
-            : "0991111103";
+            : Config.CustomerLogin;
         var password = !string.IsNullOrWhiteSpace(Config.UserPasswordOverride)
             ? Config.UserPasswordOverride!
-            : "FDFA6A71E713FB94B527C660a!";
+            : Config.CustomerPassword;
 
         LoginPage.MoTrang(Config.BaseUrl)
             .DangNhapThanhCong(login, password);

@@ -121,7 +121,16 @@ public class CourtDetailsPage : BasePage
         ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'});", btn);
         btn.Click();
 
-        ChoModalMo(bookingModal);
+        Wait.Until(d =>
+        {
+            var modal = d.FindElement(bookingModal);
+            if (modal.Displayed && (modal.GetAttribute("class") ?? "").Contains("show", StringComparison.Ordinal))
+                return true;
+            var cont = d.FindElements(By.Id("sbMultiSlotContinueBtn")).FirstOrDefault();
+            if (cont is not null && cont.Displayed)
+                cont.Click();
+            return false;
+        });
 
         var radio = Driver.FindElement(By.CssSelector("#bookingModalForm input[name='bmMethod'][value='TAI_QUAY']"));
         ((IJavaScriptExecutor)Driver).ExecuteScript(

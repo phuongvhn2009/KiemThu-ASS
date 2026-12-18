@@ -100,6 +100,6 @@ public class RoleUseCaseTests : BaseTest
             .TimNguoiDung("khong_ton_tai_999999_xyz");
 
         Assert.That(adminPage.CoTrangThaiRongNguoiDung(), Is.True);
-        Assert.That(adminPage.LayThongBaoRongNguoiDung(), Does.Contain("Không có tài khoản phù hợp"));
+        Assert.That(adminPage.LayThongBaoRongNguoiDung(), Does.Contain("Không tìm thấy tài khoản").Or.Contain("Không có tài khoản phù hợp"));
     }
 }

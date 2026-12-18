@@ -16,6 +16,7 @@ public class CourtsPage : BasePage
     private readonly By quickSlotTime = By.Id("qsTime");
     private readonly By quickSlotPrice = By.Id("qsPrice");
     private readonly By firstCourtDetailsLink = By.CssSelector("article.sb-court-list-card a[href*='/Courts/Details/']");
+    private readonly By courtsViewToggle = By.CssSelector("a.sb-view-toggle-btn[href*='view=courts']");
     private readonly By bookingsNavLink = By.CssSelector("a[href='/Bookings']");
     private readonly By walletNavLink = By.CssSelector("a[href='/Wallet']");
     private readonly By roleLabel = By.CssSelector(".role-label");
@@ -32,8 +33,26 @@ public class CourtsPage : BasePage
 
     public string LayTieuDeTimSan() => TimHienThi(searchTitle).Text.Trim();
 
+    public CourtsPage ChuyenSangCheDoTungSan()
+    {
+        var toggles = Driver.FindElements(courtsViewToggle);
+        if (toggles.Count > 0)
+        {
+            var cls = toggles[0].GetAttribute("class") ?? "";
+            if (!cls.Contains("is-active", StringComparison.OrdinalIgnoreCase))
+            {
+                var oldHero = TimHienThi(searchTitle);
+                toggles[0].Click();
+                ChoTaiLai(oldHero);
+                TimHienThi(searchTitle);
+            }
+        }
+        return this;
+    }
+
     public CourtsPage TimSan(string? monTheThao, string? khuVuc, string? ngayIso = null)
     {
+        ChuyenSangCheDoTungSan();
         if (!string.IsNullOrWhiteSpace(monTheThao))
             ChonSelectTheoText(filterSport, monTheThao.Trim());
 
@@ -52,6 +71,7 @@ public class CourtsPage : BasePage
 
     public CourtsPage ChonMonTheoChip(string tenMon)
     {
+        ChuyenSangCheDoTungSan();
         var oldHero = TimHienThi(searchTitle);
         var chipLocator = By.XPath($"//div[contains(@class,'sb-sport-chips')]//a[normalize-space()='{tenMon}']");
         Bam(chipLocator);
@@ -84,6 +104,7 @@ public class CourtsPage : BasePage
 
     public CourtDetailsPage MoChiTietSanDauTien()
     {
+        ChuyenSangCheDoTungSan();
         Bam(firstCourtDetailsLink);
         return new CourtDetailsPage(Driver, TimeoutSeconds).ChoTaiXong();
     }

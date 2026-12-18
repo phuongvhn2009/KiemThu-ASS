@@ -5,7 +5,7 @@ namespace QuanLySanBai.Tests.Pages;
 public class CoSoDashboardPage : BasePage
 {
     private readonly By pageHeading = By.CssSelector("main h1");
-    private readonly By facilityCards = By.CssSelector("main article.card");
+    private readonly By facilityCards = By.CssSelector("main article.sb-coso-card, main article.card");
     private readonly By configTabs = By.Id("configTabs");
     private readonly By qrScannerBox = By.CssSelector("[data-qr-scanner]");
     private readonly By counterOrderLink = By.CssSelector("a[href*='/CoSo/Orders/Counter']");
@@ -25,7 +25,7 @@ public class CoSoDashboardPage : BasePage
 
     public CoSoDashboardPage MoCauHinhCoSoDauTien()
     {
-        Bam(By.CssSelector("a[href*='/CoSo/Configuration?id=']"));
+        Bam(By.CssSelector("main a[href*='/CoSo/Configuration?id=']"));
         ChoUrlChua("/CoSo/Configuration");
         TimHienThi(configTabs);
         return this;
@@ -40,7 +40,7 @@ public class CoSoDashboardPage : BasePage
 
     public CoSoDashboardPage MoLichVaDonDatTuCauHinh()
     {
-        Bam(By.CssSelector("a[href*='/CoSo/Orders']"));
+        Bam(By.CssSelector("main a[href*='/CoSo/Orders']"));
         ChoUrlChua("/CoSo/Orders");
         TimHienThi(pageHeading);
         return this;

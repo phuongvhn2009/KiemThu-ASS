@@ -12,7 +12,7 @@ public class AdminDashboardPage : BasePage
     private readonly By filterSubmitButton = By.CssSelector("main form button[type='submit']");
     private readonly By userRows = By.CssSelector("main table tbody tr");
     private readonly By emptyState = By.CssSelector("main .empty-state");
-    private readonly By catalogSections = By.CssSelector("main details.editor-section");
+    private readonly By catalogSections = By.CssSelector("main .card, main details.editor-section");
 
     public AdminDashboardPage(IWebDriver driver, int timeoutSeconds = 30) : base(driver, timeoutSeconds) { }
 
