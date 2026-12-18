@@ -54,10 +54,7 @@ Total tests: 17
 
 ---
 
-## 4. Lưu ý về trạng thái runner GitHub Actions trên tài khoản `phuongvhn2009`
-Khi push lên GitHub (`https://github.com/phuongvhn2009/KiemThu-ASS/actions/runs/47131398594`), GitHub Actions đã nhận trigger đầy đủ cho cả sự kiện `push` và `pull_request`, nhưng không khởi chạy job trên runner đám mây vì thông báo cấp tài khoản:
-> `The job was not started because your account is locked due to a billing issue.`
+## 4. Trạng thái GitHub Actions trên repository `phuongvhn2009/KiemThu-ASS`
+Trước đây trong quá trình phát triển ban đầu, runner GitHub Actions từng tạm dừng do thông báo Billing trên tài khoản. Hiện tại tài khoản đã mở khóa và workflow `.github/workflows/tests.yml` chạy thực tế thành công (XANH) trên runner đám mây `ubuntu-latest` (ví dụ Run #16 trên commit `984b67f` và Run #17 chạy thủ công):
 
-![Thông báo khóa Billing trên GitHub Actions](../screenshots/y9-github-billing-lock.png)
-
-Sau khi mở khóa Billing tại `https://github.com/settings/billing`, chỉ cần vào tab **Actions → Tests → Run workflow** để chạy lại pipeline `.github/workflows/tests.yml` trên runner `ubuntu-latest`.
+![GitHub Actions chạy thành công (Run #16 & #17)](../screenshots/y9-github-actions.png)

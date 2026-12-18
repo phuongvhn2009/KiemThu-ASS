@@ -124,11 +124,11 @@ $env:GEMINI_API_KEY = ""          # Tùy chọn: bật phân tích NLP qua Gemin
 | **Y1** | Khởi tạo dự án NUnit + Selenium (.NET 10), mở trang & assert tiêu đề | `SmokeTests.cs`, commit `1454910` |
 | **Y2** | Tự động hóa luồng đăng nhập & tìm sân/chi tiết sân, locator `#id` ổn định | `LoginTests.cs`, `CourtSearchAndDetailsTests.cs`, PR #1 |
 | **Y3** | 100% `WebDriverWait`, **0 `Thread.Sleep`**, chạy 3 lần liên tiếp 24/24 XANH | [docs/y3-stability-proof.md](docs/y3-stability-proof.md) |
-| **Y4** | Page Object Model (`BasePage` + 6 Page riêng), đổi locator chỉ sửa 1 chỗ | [docs/y4-pom-proof.md](docs/y4-pom-proof.md), PR #2 |
+| **Y4** | Page Object Model (`BasePage` + 11 Page riêng), đổi locator chỉ sửa 1 chỗ | [docs/y4-pom-proof.md](docs/y4-pom-proof.md), PR #2 |
 | **Y5** | `appsettings.json`, `DriverFactory`, `BaseTest`, Data-Driven JSON (`≥ 6` ca mỗi bộ) | `Config/`, `Data/*.json`, PR #3 |
 | **Y6** | Song song `ParallelScope.Fixtures`, logging, `.trx` + HTML report, auto screenshot | [docs/y6-parallel-benchmark.md](docs/y6-parallel-benchmark.md), PR #4 |
 | **Y7** | Khai thác AI có kiểm soát: Prompt, bảng GIỮ/BỎ/SỬA (loại 7 ca), bắt 2 lỗi AI, 6-point checklist | [docs/y7-ai-audit.md](docs/y7-ai-audit.md), PR #6 |
-| **Y8** | Git nâng cao: 6 Pull Request thật đã merge + mô phỏng & xử lý Merge Conflict | [docs/y8-git-conflict.md](docs/y8-git-conflict.md) |
+| **Y8** | Git nâng cao: 7 Pull Request thật đã merge + mô phỏng & xử lý Merge Conflict | [docs/y8-git-conflict.md](docs/y8-git-conflict.md) |
 | **Y9** | GitHub Actions `.github/workflows/tests.yml` + chứng minh CI ĐỎ → sửa → CI XANH | [docs/y9-ci-proof.md](docs/y9-ci-proof.md), PR #5 |
 | **Y10** | Đóng gói nghề nghiệp: `README.md`, badge CI, profile, báo cáo tổng hợp, kiểm chứng clone sạch | [docs/bao-cao-tong-hop.md](docs/bao-cao-tong-hop.md) |
 
@@ -137,13 +137,15 @@ $env:GEMINI_API_KEY = ""          # Tùy chọn: bật phân tích NLP qua Gemin
 ### Chạy ổn định 3 lần liên tiếp đều XANH (24/24 PASS)
 ![3 lần chạy liên tiếp xanh](screenshots/y3-3-runs-pass.png)
 
-### Báo cáo HTML tự động (chạy song song 3 luồng)
+### Báo cáo HTML tự động (39 test cases · chạy song song 3 luồng)
 ![Báo cáo HTML](screenshots/y6-html-report.png)
 
 ### Minh chứng Pipeline ĐỎ → Sửa → XANH & Tự chụp ảnh khi Fail
 ![CI Đỏ](screenshots/y9-ci-red.png)
 ![CI Xanh](screenshots/y9-ci-green.png)
+![GitHub Actions chạy thực tế](screenshots/y9-github-actions.png)
+![Tự chụp ảnh khi Fail](screenshots/y6-failed-auto-screenshot.png)
 
-### Pull Request thật đã Merge & GitHub Profile
+### Pull Request thật đã Merge (Closed 7) & GitHub Profile
 ![Pull Request](screenshots/y8-pull-request.png)
 ![GitHub Profile](screenshots/y10-profile.png)
