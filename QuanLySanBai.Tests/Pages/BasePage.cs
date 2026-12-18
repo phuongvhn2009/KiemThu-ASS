@@ -60,7 +60,11 @@ public abstract class BasePage
 
     protected void Bam(By locator)
     {
-        var el = Tim(locator);
+        BamPhanTu(Tim(locator));
+    }
+
+    protected void BamPhanTu(IWebElement el)
+    {
         var js = (IJavaScriptExecutor)Driver;
         js.ExecuteScript("arguments[0].scrollIntoView({block:'center', behavior:'instant'});", el);
         try
@@ -93,6 +97,12 @@ public abstract class BasePage
                 return !phanTuCu.Displayed;
             }
             catch (StaleElementReferenceException)
+            {
+                return true;
+            }
+            catch (WebDriverException ex) when (
+                ex.Message.Contains("does not belong to the document", StringComparison.OrdinalIgnoreCase) ||
+                ex.Message.Contains("stale", StringComparison.OrdinalIgnoreCase))
             {
                 return true;
             }

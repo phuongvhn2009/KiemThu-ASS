@@ -23,6 +23,7 @@ public abstract class BaseTest
         Config = ConfigReader.Load();
         Log.Info($"START {TestContext.CurrentContext.Test.Name} | Browser={Config.Browser} | BaseUrl={Config.BaseUrl}");
 
+        DriverFactory.BeginTestOnCurrentThread();
         Driver = DriverFactory.Create(Config);
         CourtsPage = new CourtsPage(Driver, Config.TimeoutSeconds);
         LoginPage = new LoginPage(Driver, Config.TimeoutSeconds);

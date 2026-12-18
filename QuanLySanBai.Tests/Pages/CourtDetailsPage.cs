@@ -108,8 +108,7 @@ public class CourtDetailsPage : BasePage
     {
         var link = Driver.FindElements(loginToBookLinks).FirstOrDefault()
             ?? throw new InvalidOperationException("Khong tim thay nut Dang nhap de dat san.");
-        ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'});", link);
-        link.Click();
+        BamPhanTu(link);
         ChoUrlChua("/Account/Login");
         return new LoginPage(Driver, TimeoutSeconds);
     }
@@ -118,8 +117,7 @@ public class CourtDetailsPage : BasePage
     {
         var btn = Driver.FindElements(openBookingButtons).FirstOrDefault()
             ?? throw new InvalidOperationException("Khong co khung gio trong co the dat.");
-        ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'});", btn);
-        btn.Click();
+        BamPhanTu(btn);
 
         Wait.Until(d =>
         {
